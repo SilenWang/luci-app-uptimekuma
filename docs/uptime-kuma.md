@@ -10,8 +10,11 @@
 pixi run make -C uptime-kuma
 ```
 
-在 **arm64/musl 的 `node:20-alpine` 容器**里 `npm ci --omit dev`（649 包）。输入全部
-按 sha256 固定：
+在 **arm64/musl 1.1.24 容器**里 `npm ci --omit dev`（649 包），node 固定 20.20.2。
+常规路径是 `node:20-alpine`；本轮构建时 Docker Hub 不可达，回退为
+`alpine:3.12` + 官方 `node-v20.20.2-linux-arm64-musl` 预编译件（tarball sha256
+`02d7c51f40f165e248c80d01fd26a80ab9dc726737d971edc94a65dc1c74d613`，构建时校验），
+node 版本与 libc 语义和 `node:20-alpine` 一致。输入全部按 sha256 固定：
 
 | 输入 | sha256 |
 | --- | --- |
@@ -66,8 +69,8 @@ init 用 `/opt/node20/bin/node server/server.js` 启动。`dist/index.html` 是�
 
 ## 产物与校验
 
-- ipk 39,616,133 B，解包 205.8 MiB
-- sha256 `d9625facb5b55b867ca65f0d65aa15bb6ffefebc04802265c0361f2dd9a1d268`
+- ipk 39,710,881 B，解包 206.4 MiB（`du -sk` 211308 KiB）
+- sha256 `3f36d75b873d1d415deb30b6cb2adcdcdef3bc6e86b05dd0adbb09fb48ba802b`
 - `pixi run make -C uptime-kuma verify`；`pixi run smoke-uptime-kuma` 在
   `alpine:3.12` + 包内 node20 里跑到 `{"type":"setup-database"}` → `{"ok":true}` →
-  `/dashboard` 200
+  `/` 返回 `<!DOCTYPE html>`，sqlite3 addon 建表读写通过

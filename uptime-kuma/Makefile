@@ -30,10 +30,14 @@ SQLITE_BINDING_HASH  := d14ab9d2a8611fc086c2c14ad9704592db499cab84b1dddb31df8924
 
 LIBSTDCXX_HASH := fd9f4683f979345e58253b3d21e82c1f9af27996269c07404ed74fa2b0566d06
 
-# Pinned build images.  node:20-alpine is the arm64/musl build environment;
-# alpine:3.12 supplies libstdc++.so.6 built against musl 1.1.24.
+# Pinned build images.  alpine:3.12 supplies musl 1.1.24 and libstdc++.so.6.
+# node:20-alpine is normally used for the arm64/musl build environment, but
+# when Docker Hub is unreachable we fall back to alpine:3.12 + the official
+# node20 arm64-musl prebuilt binary (same node version, same libc).
 NODE_IMAGE   := node:20-alpine@sha256:fb4cd12c85ee03686f6af5362a0b0d56d50c58a04632e6c0fb8363f609372293
 ALPINE_IMAGE := alpine:3.12
+NODE20_URL   := https://unofficial-builds.nodejs.org/download/release/v20.20.2/node-v20.20.2-linux-arm64-musl.tar.xz
+NODE20_HASH  := 02d7c51f40f165e248c80d01fd26a80ab9dc726737d971edc94a65dc1c74d613
 
 export SOURCE_DATE_EPOCH := 1796106553
 
@@ -95,21 +99,35 @@ $(BUILD_DIR)/libstdc++.so.6:
 
 # npm ci runs under qemu-user inside the arm64 container.  Bind mounts are not
 # usable in this runtime, so the tree goes in and out with docker cp.
+#
+# We use alpine:3.12 + the official node20 arm64-musl prebuilt binary instead
+# of node:20-alpine because Docker Hub may be unreachable.  The result is the
+# same: arm64 musl 1.1.24 with node 20.20.2.
 $(STAMP_RUNTIME): $(STAMP_SOURCE)
 	@set -eu; \
 	rm -rf $(ART_DIR) $(STAMP_RUNTIME); \
 	mkdir -p $(ART_DIR); \
 	docker rm -f $(BUILD_CTR) >/dev/null 2>&1 || true; \
 	trap 'docker rm -f $(BUILD_CTR) >/dev/null 2>&1 || true' EXIT INT TERM; \
-	echo "==> creating arm64 build container"; \
+	echo "==> creating arm64 build container (alpine:3.12 + node20)"; \
 	docker create --name $(BUILD_CTR) --platform linux/arm64 -w /src \
 		-v $(PKG_NAME)-npm-cache:/root/.npm \
-		$(NODE_IMAGE) sh -c 'sleep 7200' >/dev/null; \
+		$(ALPINE_IMAGE) sh -c 'sleep 7200' >/dev/null; \
 	docker start $(BUILD_CTR) >/dev/null; \
+	echo "==> installing node20 arm64-musl prebuilt"; \
+	docker exec $(BUILD_CTR) sh -c '\
+		apk add --no-cache curl xz libgcc >/dev/null 2>&1 && \
+		curl -fsSL -o /tmp/node.tar.xz $(NODE20_URL) && \
+		echo "$(NODE20_HASH)  /tmp/node.tar.xz" | sha256sum -c - && \
+		mkdir -p /opt/node20 && \
+		tar -xJf /tmp/node.tar.xz -C /opt/node20 --strip-components=1 && \
+		rm /tmp/node.tar.xz && \
+		/opt/node20/bin/node -v'; \
 	docker exec $(BUILD_CTR) mkdir -p /src; \
 	docker cp $(SRC_DIR)/. $(BUILD_CTR):/src; \
 	echo "==> npm ci --omit dev (arm64/musl)"; \
 	docker exec \
+		-e PATH=/opt/node20/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin \
 		-e npm_config_fallback_to_build=false \
 		-e npm_config_fetch_retries=10 \
 		-e npm_config_fetch_retry_mintimeout=10000 \
@@ -120,7 +138,7 @@ $(STAMP_RUNTIME): $(STAMP_SOURCE)
 			rc=1; \
 			for attempt in 1 2 3; do \
 				rm -rf node_modules; \
-				if npm ci --omit dev --no-audit --no-fund --prefer-offline; then \
+				if /opt/node20/bin/npm ci --omit dev --no-audit --no-fund --prefer-offline; then \
 					rc=0; break; \
 				else \
 					rc=$$?; \
