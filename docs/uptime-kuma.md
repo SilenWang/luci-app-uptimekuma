@@ -1,6 +1,6 @@
 # uptime-kuma 包
 
-`uptime-kuma/` 产出 `dist/uptime-kuma_2.5.12-2_aarch64_cortex-a53.ipk`：`server/` +
+`uptime-kuma/` 产出 `dist/uptime-kuma_2.5.13-1_aarch64_cortex-a53.ipk`：`server/` +
 官方 `dist/` + 构建期装好的 `node_modules/`，装到 `/opt/uptime-kuma`，附
 `/etc/init.d/uptime-kuma`（procd）、`/etc/config/uptime-kuma`、`CONTROL/prerm`。
 
@@ -15,8 +15,8 @@ pixi run make -C uptime-kuma
 
 | 输入 | sha256 |
 | --- | --- |
-| tag `2.5.12` 源码 tarball | `48f32d9651081f35cd69c84bf7cf26e131a5d9b9b1549b9f84980d67e67acb5e` |
-| 官方 release `dist.tar.gz` | `8524bfbf0140de84fe14a5f3946bb322beaf7070aa51f36ebd568db1b9758472` |
+| tag `2.5.13` 源码 tarball | `9968240ba82b8d2de27debf1f8031d3f75106db53df4f283997a6425c4140d1e` |
+| 官方 release `dist.tar.gz` | `1b31b32c0973ddab317f1cad577bc4a24f5de836b325c1679cfdedb84ef1bc55` |
 | `@louislam/sqlite3` `napi-v6-linux-arm64-musl` | `d14ab9d2a8611fc086c2c14ad9704592db499cab84b1dddb31df89240f6f493c` |
 | Alpine 3.12 `libstdc++.so.6` | `fd9f4683f979345e58253b3d21e82c1f9af27996269c07404ed74fa2b0566d06` |
 

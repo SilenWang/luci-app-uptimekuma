@@ -1,4 +1,4 @@
-# uptime-kuma -- Uptime Kuma 2.5.12 for OpenWrt 21.02
+# uptime-kuma -- Uptime Kuma 2.5.13 for OpenWrt 21.02
 # (aarch64_cortex-a53, musl 1.1.24).
 #
 # node_modules is installed inside an arm64/musl container and shipped in the
@@ -11,17 +11,17 @@
 # as the device) and bundled under /opt/uptime-kuma/lib.
 
 PKG_NAME        := uptime-kuma
-PKG_VERSION     := 2.5.12
-PKG_RELEASE     := 2
+PKG_VERSION     := 2.5.13
+PKG_RELEASE     := 1
 PKG_ARCH        := aarch64_cortex-a53
 
 PKG_SOURCE      := uptime-kuma-$(PKG_VERSION).tar.gz
 PKG_SOURCE_URL  := https://codeload.github.com/louislam/uptime-kuma/tar.gz/refs/tags/$(PKG_VERSION)
-PKG_SOURCE_HASH := 48f32d9651081f35cd69c84bf7cf26e131a5d9b9b1549b9f84980d67e67acb5e
+PKG_SOURCE_HASH := 9968240ba82b8d2de27debf1f8031d3f75106db53df4f283997a6425c4140d1e
 
 DIST_SOURCE      := dist-$(PKG_VERSION).tar.gz
 DIST_SOURCE_URL  := https://github.com/louislam/uptime-kuma/releases/download/$(PKG_VERSION)/dist.tar.gz
-DIST_SOURCE_HASH := 8524bfbf0140de84fe14a5f3946bb322beaf7070aa51f36ebd568db1b9758472
+DIST_SOURCE_HASH := 1b31b32c0973ddab317f1cad577bc4a24f5de836b325c1679cfdedb84ef1bc55
 
 # The addon the sqlite3 install script must fetch.  If node-pre-gyp falls
 # back to a source build this file is different and the build fails.
@@ -35,7 +35,7 @@ LIBSTDCXX_HASH := fd9f4683f979345e58253b3d21e82c1f9af27996269c07404ed74fa2b0566d
 NODE_IMAGE   := node:20-alpine@sha256:fb4cd12c85ee03686f6af5362a0b0d56d50c58a04632e6c0fb8363f609372293
 ALPINE_IMAGE := alpine:3.12
 
-export SOURCE_DATE_EPOCH := 1794928440
+export SOURCE_DATE_EPOCH := 1796106553
 
 PKG_ROOT    := $(CURDIR)/build/root
 PKG_IPK_DIR := $(CURDIR)/build/ipk

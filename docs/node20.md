@@ -1,6 +1,6 @@
 # node20 运行时（不随 Release 分发）
 
-Uptime Kuma 2.5.12 要求 Node ≥ 20.4。OpenWrt 21.02 的 feed 里只有 14.21.3，
+Uptime Kuma 2.5.13 要求 Node ≥ 20.4。OpenWrt 21.02 的 feed 里只有 14.21.3，
 所以要自带一个运行时。这个包把 **Node 20.20.2 官方 `linux-arm64-musl` 预编译**
 原样投放，不做交叉编译。
 

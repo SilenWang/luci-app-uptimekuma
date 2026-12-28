@@ -15,7 +15,7 @@ set -eu
 
 here=$(cd "$(dirname "$0")" && pwd)
 feed=$(cd "$here/.." && pwd)
-kuma_ipk=${1:-$feed/dist/uptime-kuma_2.5.12_aarch64_cortex-a53.ipk}
+kuma_ipk=${1:-$feed/dist/uptime-kuma_2.5.13-1_aarch64_cortex-a53.ipk}
 node_ipk=${2:-$feed/dist/node20_20.20.2_aarch64_cortex-a53.ipk}
 [ -f "$kuma_ipk" ] || { echo "no such ipk: $kuma_ipk" >&2; exit 1; }
 [ -f "$node_ipk" ] || { echo "no such ipk: $node_ipk" >&2; exit 1; }

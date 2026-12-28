@@ -24,5 +24,5 @@ Third-party payloads keep their own licenses:
 
 - Node.js 20.20.2 (`node20` package) -- MIT, see the LICENSE file inside the
   package at /opt/node20/LICENSE.
-- Uptime Kuma 2.5.12 (`uptime-kuma` package) -- MIT, https://github.com/louislam/uptime-kuma
+- Uptime Kuma 2.5.13 (`uptime-kuma` package) -- MIT, https://github.com/louislam/uptime-kuma
 - libstdc++.so.6 bundled from Alpine 3.12 -- GPL-2.0 WITH GCC-exception-3.1.

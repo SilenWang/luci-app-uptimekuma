@@ -27,7 +27,7 @@ tar xzf "$abs_ipk"
 mkdir ctl
 tar xzf control.tar.gz -C ctl
 grep -qx 'Package: uptime-kuma' ctl/control || fail 'Package field wrong'
-grep -qx 'Version: 2.5.12' ctl/control || fail 'Version field wrong'
+grep -qx 'Version: 2.5.13' ctl/control || fail 'Version field wrong'
 grep -qx 'Architecture: aarch64_cortex-a53' ctl/control || fail 'Architecture field wrong'
 grep -qx 'Depends: node20, libgcc1' ctl/control || fail 'Depends field wrong'
 grep -qx '/etc/config/uptime-kuma' ctl/conffiles || fail 'CONTROL/conffiles entry missing'
